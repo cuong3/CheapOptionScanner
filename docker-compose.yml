@@ -1,0 +1,30 @@
+services:
+  ib-gateway:
+    image: ghcr.io/gnzsnz/ib-gateway:stable
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+      - "4002:4002"
+    environment:
+      TWS_USERID: ${IBKR_USER}
+      TWS_PASSWORD: ${IBKR_PASS}
+      TRADING_MODE: paper
+      TWS_ACCEPT_INCOMING: "true"
+      READ_ONLY_API: "true"
+      VNC_SERVER_PASSWORD: ""
+    volumes:
+      - ./ib-gateway-data:/root/ibc
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    env_file: .env
+    depends_on:
+      - ib-gateway
+    environment:
+      IB_GATEWAY_HOST: ib-gateway
+      IB_GATEWAY_PORT: "4001"

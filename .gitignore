@@ -1,0 +1,9 @@
+data/
+*.db
+.env
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+ib-gateway-data/
+.vite/
